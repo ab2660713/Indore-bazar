@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "framework": "vite",
+  "outputDirectory": "client/dist",
+  "installCommand": "npm run setup",
+  "buildCommand": "npm run build",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
