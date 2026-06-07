@@ -32,8 +32,12 @@ connectDB()
 
 // Create uploads directory if it doesn't exist
 const uploadsDir = path.join(__dirname, "..", "uploads")
-if (!fs.existsSync(uploadsDir)) {
-    fs.mkdirSync(uploadsDir, { recursive: true })
+try {
+    if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true })
+    }
+} catch (error) {
+    console.log("Could not create uploads directory (likely on serverless read-only filesystem):", error.message);
 }
 
 // Body-Parser
